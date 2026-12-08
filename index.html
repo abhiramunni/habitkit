@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitKit — Small habits, big December</title>
+<meta name="description" content="HabitKit is a simple daily habit tracker. Tick off small habits, watch streaks grow, and finish a 66-day challenge — all saved on your device.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#fffaf0; --ink:#2a1c10; --ink-soft:#5b4630; --ink-faint:#8a7358;
+  --bronze:#b07d3c; --bronze-deep:#8a5f27; --amber:#d9a441; --gold:#c9a227; --terra:#c96f3f; --terra-soft:#f3ddc9;
+  --line:#e5d5bd; --line-soft:#efe3cd; --card:#fffaf0; --green:#7a6a2f;
+  --shadow:0 10px 30px rgba(42,28,16,.10); --shadow-lg:0 24px 60px rgba(42,28,16,.18);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--bronze-deep)}
+::selection{background:var(--amber);color:var(--ink)}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#2a1c10 0%,#4a3018 55%,#8a5f27 100%);color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s;cursor:pointer}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro .mark{width:92px;height:92px;animation:markIn .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes markIn{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#intro h1{font-size:clamp(44px,9vw,84px);font-weight:800;letter-spacing:.01em;line-height:1}
+#intro h1 span{display:inline-block;animation:letterIn .7s cubic-bezier(.2,.8,.3,1.15) both}
+@keyframes letterIn{from{transform:translateY(34px);opacity:0}to{transform:translateY(0);opacity:1}}
+#intro .tag{font-size:17px;color:#e8cfa0;letter-spacing:.06em;animation:fadeUp .8s .5s both}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+#intro .bar{width:min(280px,70vw);height:5px;border-radius:99px;background:rgba(250,243,231,.22);overflow:hidden;margin-top:8px}
+#intro .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),#f0cd7a)}
+#intro .skip{font-size:13px;color:#d8bf93;letter-spacing:.08em;text-transform:uppercase;animation:fadeUp .8s .8s both}
+#intro.quick .bar i{transition:width 1s linear}
+
+/* ---------- header ---------- */
