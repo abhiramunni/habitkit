@@ -909,3 +909,78 @@ function showIntro(){
 }
 function hideIntro(){
   var intro=$("intro");
+  if(intro && !intro.classList.contains("hidden")){
+    intro.classList.add("hidden");
+    try{ localStorage.setItem("habitkit_seen","1"); }catch(e){ /* storage unavailable */ }
+  }
+}
+var coachStep=0;
+function showCoach(){
+  var done=false;
+  try{ done=localStorage.getItem("habitkit_coach_done")==="1"; }catch(e){ done=false; }
+  if(done){ return; }
+  coachStep=0; paintCoach();
+  $("coach").classList.remove("hidden");
+}
+function paintCoach(){
+  var c=COACH[coachStep];
+  $("coachStep").textContent="Step "+(coachStep+1)+" of 3";
+  $("coachTitle").textContent=c.t;
+  $("coachText").textContent=c.x;
+  var dots=$("coach").querySelectorAll(".c-dots i");
+  dots.forEach(function(d,i){ d.classList.toggle("on",i===coachStep); });
+  $("coachNext").textContent= coachStep===2 ? "Start tracking" : "Next";
+}
+function closeCoach(){
+  $("coach").classList.add("hidden");
+  try{ localStorage.setItem("habitkit_coach_done","1"); }catch(e){ /* storage unavailable */ }
+}
+
+/* ================= init ================= */
+function init(){
+  var loaded=load();
+  if(loaded){ state=loaded; } else { state=seedState(); save(); }
+  window.HabitKit.state=state;
+  renderAll();
+  renderGuides();
+  paintTimer();
+  showIntro();
+  showCoach();
+
+  $("intro").addEventListener("click",hideIntro);
+  $("intro").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ hideIntro(); } });
+  $("scrollToday").addEventListener("click",function(){ safeScroll($("sec-today")); });
+  $("scrollWall").addEventListener("click",function(){ safeScroll($("sec-wall")); });
+  $("coachNext").addEventListener("click",function(){
+    if(coachStep<2){ coachStep++; paintCoach(); } else { closeCoach(); }
+  });
+  $("coachSkip").addEventListener("click",closeCoach);
+  $("timerStart").addEventListener("click",timerStart);
+  $("timerPause").addEventListener("click",timerPause);
+  $("timerReset").addEventListener("click",timerReset);
+  $("mode2").addEventListener("click",function(){ setMode(2); });
+  $("mode25").addEventListener("click",function(){ setMode(25); });
+  $("copyBtn").addEventListener("click",copySummary);
+  $("removeSamples").addEventListener("click",function(){
+    var n=removeSamples();
+    $("removeSamples").textContent = n>0 ? "Samples removed ("+n+")" : "No samples to remove";
+    setTimeout(function(){ $("removeSamples").textContent="Remove sample habits"; },2500);
+  });
+  $("eraseBtn").addEventListener("click",function(){
+    if(this.classList.contains("armed")){
+      eraseAll(true);
+      this.classList.remove("armed"); this.textContent="Erase all my data";
+    } else { eraseAll(false); }
+  });
+  $("chStart").addEventListener("click",function(){
+    var pick=$("chPick");
+    var h=state.habits.filter(function(x){return x.id===pick.value;})[0];
+    if(!h){ return; }
+    state.challenge={name:h.name,start:isoOf(new Date()),length:66};
+    save(); renderChallenge();
+    $("chStart").textContent="Challenge started — day 1";
+    setTimeout(function(){ $("chStart").textContent="Start my own 66-day challenge"; },2500);
+  });
+  $("addForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("fName").value.trim();
