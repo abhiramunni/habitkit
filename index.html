@@ -151,3 +151,42 @@ section{margin-top:44px}
 .lib-group{margin-bottom:20px}
 .lib-group h3{font-size:17px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .lib-group h3 .gdot{width:10px;height:10px;border-radius:50%;background:var(--terra);display:inline-block}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.lib-card{flex:0 0 220px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;text-align:left;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.lib-card:hover{transform:translateY(-3px);border-color:var(--bronze)}
+.lib-card h4{font-size:16px;font-weight:700}
+.lib-card p{font-size:13.5px;color:var(--ink-soft);margin:5px 0 11px;min-height:38px}
+.lib-card .add{font-size:13px;font-weight:700;color:var(--bronze-deep)}
+.lib-card.added{opacity:.55}
+.lib-card.added .add{color:var(--ink-faint)}
+
+/* ---------- weekly review ---------- */
+.review-split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.panel h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.panel .p-sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+#weekChart{width:100%;height:190px}
+.review-lines{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-soft)}
+.review-lines li{display:flex;gap:9px;align-items:flex-start}
+.review-lines svg{flex:none;width:18px;height:18px;margin-top:2px}
+.review-lines b{color:var(--ink)}
+.avg-big{font-family:'Fraunces',serif;font-size:46px;font-weight:800;color:var(--bronze-deep);line-height:1}
+.avg-big small{font-size:16px;font-family:'Inter',sans-serif;font-weight:600;color:var(--ink-faint)}
+
+/* ---------- timer + flatlay ---------- */
+.timer-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.timer-card{background:linear-gradient(150deg,#fffaf0,#f8e8c8);border:1.5px solid #e3c98f;border-radius:var(--r);padding:22px;box-shadow:var(--shadow);text-align:center}
+.timer-card h3{font-size:21px;font-weight:800}
+.timer-display{font-family:'Fraunces',serif;font-size:64px;font-weight:800;color:var(--bronze-deep);letter-spacing:.02em;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.timer-msg{min-height:24px;font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
+.timer-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.timer-modes{display:flex;gap:9px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.mode-btn{border:1.5px solid var(--line);background:#fffdf6;border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+.mode-btn.active{background:var(--ink);color:#faf3e7;border-color:var(--ink)}
+.flatlay{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);min-height:300px}
+.flatlay img{width:100%;height:100%;min-height:300px;max-height:400px;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.flatlay figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 26px 20px;background:linear-gradient(180deg,transparent,rgba(42,28,16,.72));color:#faf3e7;font-size:15px}
+.flatlay figcaption b{font-family:'Fraunces',serif;font-size:19px;display:block}
+
+/* ---------- guides ---------- */
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
