@@ -984,3 +984,29 @@ function init(){
   $("addForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=$("fName").value.trim();
+    if(!name){ $("formErr").textContent="Give your habit a name first."; $("fName").focus(); return; }
+    if(state.habits.some(function(h){return h.name.toLowerCase()===name.toLowerCase();})){
+      $("formErr").textContent="That habit is already on your list.";
+      return;
+    }
+    var mins=parseInt($("fMins").value,10);
+    state.habits.push({
+      id:"u"+Date.now(),
+      name:name,
+      mins: isNaN(mins)?0:mins,
+      time:$("fTime").value,
+      freq:$("fFreq").value,
+      why:$("fWhy").value.trim() || "You chose this one — that is reason enough.",
+      done:[],sample:false
+    });
+    save(); renderAll();
+    $("formErr").textContent="";
+    $("fName").value=""; $("fMins").value=""; $("fWhy").value="";
+    $("formErr").textContent="Added. It starts today — tick it when you do it.";
+  });
+}
+window.hideIntro=hideIntro;
+init();
+</script>
+</body>
+</html>
