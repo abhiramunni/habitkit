@@ -558,3 +558,81 @@ function load(){
   }catch(e){ /* corrupted or unavailable storage */ }
   return null;
 }
+window.HabitKit={state:null,week:{counts:[],avg:0},todayDone:0,todayTotal:0,lastSummary:""};
+
+/* ================= maths ================= */
+function isDone(h,iso){ return h.done.indexOf(iso)>-1; }
+function streakOf(h){
+  var n=0;
+  while(isDone(h,isoAgo(n))){ n++; }
+  return n;
+}
+function bestOf(h){
+  var best=0,run=0;
+  for(var n=60;n>=0;n--){ if(isDone(h,isoAgo(n))){ run++; if(run>best){best=run;} } else { run=0; } }
+  return best;
+}
+function pct14(h){
+  var c=0;
+  for(var n=0;n<14;n++){ if(isDone(h,isoAgo(n))){ c++; } }
+  return {done:c,total:14,pct:Math.round(c/14*100)};
+}
+function todayStats(){
+  var total=state.habits.length,done=0;
+  state.habits.forEach(function(h){ if(isDone(h,isoAgo(0))){ done++; } });
+  return {done:done,total:total,pct: total?Math.round(done/total*100):0};
+}
+function weekCounts(){
+  var out=[];
+  for(var n=6;n>=0;n--){
+    var iso=isoAgo(n),c=0;
+    state.habits.forEach(function(h){ if(isDone(h,iso)){ c++; } });
+    out.push({ago:n,iso:iso,done:c,total:state.habits.length,pct: state.habits.length?Math.round(c/state.habits.length*100):0});
+  }
+  return out;
+}
+function challengeDay(){
+  var start=new Date(state.challenge.start+"T00:00:00");
+  var now=new Date(); now.setHours(0,0,0,0);
+  var diff=Math.round((now-start)/86400000)+1;
+  if(diff<1){diff=1;}
+  if(diff>state.challenge.length){diff=state.challenge.length;}
+  return diff;
+}
+
+/* ================= render ================= */
+function renderHeader(){
+  $("topDate").textContent=fmtDate(new Date());
+  $("todayDateLine").textContent=fmtDate(new Date());
+  var best=0;
+  state.habits.forEach(function(h){ var b=bestOf(h); if(b>best){best=b;} });
+  $("bestStreakNum").textContent=best;
+}
+function renderToday(){
+  var t=todayStats();
+  window.HabitKit.todayDone=t.done; window.HabitKit.todayTotal=t.total;
+  $("todayCount").textContent=t.done+" of "+t.total+" done";
+  $("ringPct").textContent=t.pct;
+  var circ=289, off=circ-(circ*t.pct/100);
+  $("ringFill").style.strokeDashoffset=off;
+  var left=t.total-t.done;
+  $("meansLine").textContent = left===0
+    ? "What this means: a clean sweep — every habit done today. Enjoy it, then do it again tomorrow."
+    : left===1
+    ? "What this means: one more tick and today is a clean sweep."
+    : "What this means: "+left+" habits still open today. Pick the easiest one first.";
+  var list=$("todayList"); list.innerHTML="";
+  $("todayEmpty").style.display = state.habits.length ? "none" : "block";
+  state.habits.forEach(function(h,i){
+    var done=isDone(h,isoAgo(0));
+    var st=streakOf(h);
+    var dots="";
+    for(var n=6;n>=0;n--){ dots+='<i class="'+(isDone(h,isoAgo(n))?"on":"")+'"></i>'; }
+    var li=document.createElement("li");
+    li.className="habit-row"+(done?" done":"");
+    li.style.animationDelay=(i*0.06)+"s";
+    li.innerHTML=
+      '<button type="button" class="tick-btn" data-habit="'+esc(h.id)+'" aria-pressed="'+done+'" aria-label="Mark '+esc(h.name)+' done for today">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>'+
+      '</button>'+
+      '<div class="habit-main"><h3>'+esc(h.name)+'</h3>'+
