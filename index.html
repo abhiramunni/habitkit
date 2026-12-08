@@ -819,3 +819,93 @@ function removeSamples(){
   var before=state.habits.length;
   var kept=state.habits.filter(function(h){return !h.sample;});
   state.habits.length=0;
+  kept.forEach(function(h){ state.habits.push(h); });
+  save(); renderAll();
+  return before-state.habits.length;
+}
+function eraseAll(armed){
+  if(!armed){
+    var b=$("eraseBtn");
+    b.classList.add("armed"); b.textContent="Tap again to erase everything";
+    setTimeout(function(){ b.classList.remove("armed"); b.textContent="Erase all my data"; },4000);
+    return false;
+  }
+  state.habits.length=0;
+  state.challenge={name:"Tea without sugar",start:isoOf(new Date()),length:66};
+  save(); renderAll();
+  return true;
+}
+
+/* ================= timer ================= */
+var timer={secs:120,left:120,running:false,handle:null,mode:2};
+function fmtClock(s){ return pad(Math.floor(s/60))+":"+pad(s%60); }
+function paintTimer(){ $("timerDisplay").textContent=fmtClock(timer.left); }
+function timerTick(){
+  if(timer.left>0){
+    timer.left--;
+    paintTimer();
+    if(timer.left===0){
+      clearInterval(timer.handle); timer.handle=null; timer.running=false;
+      $("timerMsg").textContent="Time is up — nice work. Take a breath, then tick the habit.";
+      $("timerStart").textContent="Start";
+    }
+  }
+}
+function timerStart(){
+  if(timer.running){ return; }
+  if(timer.left===0){ timer.left=timer.secs; }
+  timer.running=true;
+  $("timerMsg").textContent = timer.mode===2 ? "Two minutes — just begin." : "Focus for 25 minutes. Phone away.";
+  $("timerStart").textContent="Running…";
+  timer.handle=setInterval(timerTick,1000);
+}
+function timerPause(){
+  if(timer.handle){ clearInterval(timer.handle); timer.handle=null; }
+  timer.running=false;
+  $("timerStart").textContent="Resume";
+  $("timerMsg").textContent="Paused. Pick it back up when you are ready.";
+}
+function timerReset(){
+  if(timer.handle){ clearInterval(timer.handle); timer.handle=null; }
+  timer.running=false; timer.left=timer.secs; paintTimer();
+  $("timerStart").textContent="Start";
+  $("timerMsg").textContent="Ready when you are.";
+}
+function setMode(m){
+  timer.mode=m; timer.secs=m*60;
+  $("mode2").classList.toggle("active",m===2);
+  $("mode25").classList.toggle("active",m===25);
+  timerReset();
+  $("timerMsg").textContent = m===2 ? "Two minutes — just begin." : "Twenty-five minutes of focus.";
+}
+
+/* ================= intro + coach ================= */
+function showIntro(){
+  var title=$("introTitle");
+  var word="HabitKit";
+  title.innerHTML="";
+  for(var i=0;i<word.length;i++){
+    var s=document.createElement("span");
+    s.textContent=word[i];
+    s.style.animationDelay=(0.08*i)+"s";
+    title.appendChild(s);
+  }
+  var seen=false;
+  try{ seen=localStorage.getItem("habitkit_seen")==="1"; }catch(e){ seen=false; }
+  var dur=seen?1000:4000;
+  var bar=$("introBar");
+  bar.style.transition="none"; bar.style.width="0";
+  var start=null;
+  function step(ts){
+    if(start===null){ start=ts; }
+    var p=Math.min(1,(ts-start)/dur);
+    bar.style.width=(p*100)+"%";
+    if(p<1){ if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(step); } }
+    else { hideIntro(); }
+  }
+  if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(step); }
+  else { setTimeout(hideIntro,dur); }
+  setTimeout(hideIntro,dur+400);
+}
+function hideIntro(){
+  var intro=$("intro");
