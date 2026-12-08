@@ -636,3 +636,64 @@ function renderToday(){
         '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>'+
       '</button>'+
       '<div class="habit-main"><h3>'+esc(h.name)+'</h3>'+
+        '<div class="habit-meta"><span class="tag time">'+esc(h.time)+'</span><span class="tag">'+esc(h.freq)+'</span>'+
+        '<span class="tag streak">'+st+"-day streak</span></div>"+
+        '<p class="habit-why">'+esc(h.why)+'</p>'+
+        '<div class="dots">'+dots+'<span>last 7 days</span></div></div>'+
+      '<div class="habit-side">'+(h.mins?'<span class="mins">'+h.mins+' min</span>':'<span class="mins">any time</span>')+
+        '<div class="streak-big">'+st+'<small> day streak</small></div></div>';
+    list.appendChild(li);
+  });
+  list.querySelectorAll(".tick-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){ toggleToday(btn.getAttribute("data-habit")); });
+  });
+}
+function renderWall(){
+  var wall=$("wall"); wall.innerHTML="";
+  state.habits.forEach(function(h){
+    var st=streakOf(h), best=bestOf(h), p=pct14(h);
+    var card=document.createElement("div");
+    card.className="wall-card";
+    var cells="";
+    for(var n=27;n>=0;n--){
+      var iso=isoAgo(n);
+      cells+='<button type="button" data-habit="'+esc(h.id)+'" data-iso="'+iso+'" class="'+(isDone(h,iso)?"on":"")+(n===0?" today":"")+'" aria-label="'+esc(h.name)+' on '+fmtShort(dayAgo(n))+(isDone(h,iso)?", done":", not done")+'"></button>';
+    }
+    card.innerHTML='<h3>'+esc(h.name)+'</h3>'+
+      '<div class="wc-meta"><span>Streak <b>'+st+' days</b></span><span>Best <b>'+best+' days</b></span><span>14 days <b>'+p.done+'/14 ('+p.pct+'%)</b></span></div>'+
+      '<div class="minigrid">'+cells+'</div>'+
+      '<p class="wc-foot">Tap a square to change that day. <b>'+esc(h.time)+' &middot; '+esc(h.freq)+'</b></p>';
+    wall.appendChild(card);
+  });
+  wall.querySelectorAll(".minigrid button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      toggleDay(btn.getAttribute("data-habit"),btn.getAttribute("data-iso"));
+    });
+  });
+}
+function renderChallenge(){
+  var day=challengeDay(), total=state.challenge.length;
+  var pct=Math.round(day/total*100);
+  $("chDay").textContent=day;
+  $("chTotal").textContent=total;
+  $("chPct").textContent=pct+"%";
+  $("chName").textContent=state.challenge.name;
+  var start=new Date(state.challenge.start+"T00:00:00");
+  var end=new Date(start); end.setDate(end.getDate()+total-1);
+  $("chDates").textContent="Started "+fmtShort(start)+" "+start.getFullYear()+" · finishes "+fmtShort(end)+" "+end.getFullYear();
+  $("chFill").style.width=pct+"%";
+  var pick=$("chPick");
+  var cur=pick.value;
+  pick.innerHTML=state.habits.map(function(h){ return '<option value="'+esc(h.id)+'">'+esc(h.name)+'</option>'; }).join("");
+  if(cur && state.habits.some(function(h){return h.id===cur;})){ pick.value=cur; }
+  else { var m=state.habits.filter(function(h){return h.name===state.challenge.name;}); if(m.length){ pick.value=m[0].id; } }
+}
+function renderLibrary(){
+  var lib=$("library"); lib.innerHTML="";
+  LIBRARY.forEach(function(g){
+    var wrap=document.createElement("div");
+    wrap.className="lib-group";
+    var rail=document.createElement("div");
+    rail.className="rail";
+    g.items.forEach(function(item){
+      var exists=state.habits.some(function(h){return h.name===item.name;});
