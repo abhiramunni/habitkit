@@ -399,3 +399,65 @@ footer .serif{font-size:17px;color:var(--ink-soft)}
         <div class="timer-display" id="timerDisplay">02:00</div>
         <p class="timer-msg" id="timerMsg">Ready when you are.</p>
         <div class="timer-btns">
+          <button class="btn btn-bronze" id="timerStart" type="button">Start</button>
+          <button class="btn btn-ghost" id="timerPause" type="button">Pause</button>
+          <button class="btn btn-ghost" id="timerReset" type="button">Reset</button>
+        </div>
+      </div>
+      <figure class="flatlay">
+        <img src="habitkit-flatlay.webp" alt="A flat-lay of a notebook, pen, reading glasses and a warm cup of tea" onerror="this.style.display='none'">
+        <figcaption><b>The quiet kit</b>Notebook, pen, tea, two minutes. That is all a habit needs to start.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 7. GUIDES ============ -->
+  <section aria-label="Habit guides">
+    <div class="sec-head"><span class="num">07</span><h2>Six ideas that actually work</h2></div>
+    <p class="sec-sub">Plain-language guides, no jargon. Tap any card to open it.</p>
+    <div class="guides" id="guides"></div>
+  </section>
+
+  <!-- ============ 8. ADD + MANAGE ============ -->
+  <section aria-label="Add a habit and manage your data">
+    <div class="sec-head"><span class="num">08</span><h2>Add your own</h2></div>
+    <p class="sec-sub">Make it yours. A habit you chose beats a habit you were given.</p>
+    <div class="form-card">
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Habit name</label>
+            <input id="fName" type="text" placeholder="e.g. Drink 2 litres of water" maxlength="60" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fTime">Time of day</label>
+            <select id="fTime">
+              <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fFreq">How often</label>
+            <select id="fFreq">
+              <option value="Daily">Daily</option><option value="Weekdays">Weekdays</option><option value="Weekends">Weekends</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns:1fr 2fr">
+          <div class="field">
+            <label for="fMins">Target minutes (optional)</label>
+            <input id="fMins" type="number" min="1" max="480" placeholder="e.g. 20">
+          </div>
+          <div class="field">
+            <label for="fWhy">Why it matters (optional)</label>
+            <input id="fWhy" type="text" placeholder="One line that will remind you later" maxlength="90" autocomplete="off">
+          </div>
+        </div>
+        <p class="form-err" id="formErr"></p>
+        <button class="btn btn-bronze" type="submit">Add habit</button>
+      </form>
+      <div class="action-row">
+        <button class="btn btn-terra" id="copyBtn" type="button">Copy my week summary</button>
+        <button class="btn btn-ghost" id="removeSamples" type="button">Remove sample habits</button>
+      </div>
+      <textarea id="summaryText" readonly aria-label="Your week summary text"></textarea>
+      <div class="danger-zone">
