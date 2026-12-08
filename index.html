@@ -75,3 +75,42 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);bac
 .btn:active{transform:scale(.97)}
 .btn-bronze{background:linear-gradient(135deg,#c98f3f,#a06a24);color:#fffaf0;box-shadow:0 6px 16px rgba(160,106,36,.35)}
 .btn-bronze:hover{box-shadow:0 10px 22px rgba(160,106,36,.45)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft)}
+.btn-ghost:hover{border-color:var(--bronze);color:var(--bronze-deep)}
+.btn-terra{background:linear-gradient(135deg,#d07a4a,#b85c2e);color:#fffaf0}
+.btn-sm{padding:8px 13px;font-size:13.5px;border-radius:10px}
+
+/* ---------- sections ---------- */
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:30px;font-weight:800}
+.sec-head .num{font-family:'Fraunces',serif;font-size:15px;font-weight:800;color:var(--terra);background:var(--terra-soft);border:1px solid #ecc9ae;border-radius:99px;padding:3px 11px}
+.sec-sub{color:var(--ink-soft);font-size:15px;margin-bottom:18px;max-width:640px}
+.helper{background:#f3ead6;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink-soft);margin-bottom:16px}
+.helper b{color:var(--bronze-deep)}
+
+/* ---------- today checklist ---------- */
+#todayList{list-style:none;display:flex;flex-direction:column;gap:12px}
+.habit-row{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s;animation:rowIn .5s both}
+@keyframes rowIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.habit-row.done{border-color:#c8a55c;background:linear-gradient(135deg,#fffaf0,#fbf0d3)}
+.tick-btn{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid #cbb28a;background:#fffdf6;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px}
+.tick-btn svg{width:22px;height:22px;stroke:#cbb28a;transition:all .2s}
+.tick-btn:hover{border-color:var(--bronze);transform:scale(1.06)}
+.tick-btn[aria-pressed="true"]{background:linear-gradient(135deg,#c98f3f,#a06a24);border-color:#a06a24;box-shadow:0 4px 12px rgba(160,106,36,.4)}
+.tick-btn[aria-pressed="true"] svg{stroke:#fffaf0}
+.habit-main{flex:1;min-width:0}
+.habit-main h3{font-size:19px;font-weight:700}
+.habit-row.done .habit-main h3{color:var(--bronze-deep)}
+.habit-meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:99px;background:#f3ead6;border:1px solid var(--line);color:var(--ink-soft)}
+.tag.time{background:#f6e8c8;border-color:#e3c98f;color:#7a5514}
+.tag.streak{background:#fbeedd;border-color:#eecfae;color:#8a4a1d}
+.habit-why{font-size:14px;color:var(--ink-soft)}
+.dots{display:flex;gap:5px;align-items:center;margin-top:9px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#e7d7b8;border:1px solid #d8c49c}
+.dots i.on{background:linear-gradient(135deg,#c98f3f,#a06a24);border-color:#a06a24}
+.dots span{font-size:12px;color:var(--ink-faint);margin-left:6px;font-weight:600}
+.habit-side{flex:none;text-align:right}
+.habit-side .mins{font-size:13px;font-weight:700;color:var(--ink-soft);background:#f3ead6;border-radius:9px;padding:5px 9px;display:inline-block}
