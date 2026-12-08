@@ -461,3 +461,59 @@ footer .serif{font-size:17px;color:var(--ink-soft)}
       </div>
       <textarea id="summaryText" readonly aria-label="Your week summary text"></textarea>
       <div class="danger-zone">
+        <p><b>Erase everything</b> deletes all habits and starts HabitKit empty. Two taps, no undo.</p>
+        <button class="btn btn-danger" id="eraseBtn" type="button">Erase all my data</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="serif">HabitKit — small habits, big December.</p>
+  <p style="margin-top:6px">Everything you tick is saved on this device only. No account, no server, no one else sees it.</p>
+</footer>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+  });
+}
+function pad(n){ return String(n).padStart(2,"0"); }
+function isoOf(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function dayAgo(n){ var d=new Date(); d.setDate(d.getDate()-n); return d; }
+function isoAgo(n){ return isoOf(dayAgo(n)); }
+function fmtDate(d){
+  var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return days[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+function fmtShort(d){
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return d.getDate()+" "+months[d.getMonth()];
+}
+function safeScroll(el){
+  try{ if(el && el.scrollIntoView){ el.scrollIntoView({behavior:"smooth",block:"start"}); } }catch(e){ /* scroll not available here */ }
+}
+
+/* ================= seed data ================= */
+var SEED=[
+  {id:"h1",name:"Revise KTU — 60 min",mins:60,time:"Evening",freq:"Daily",why:"MAT101 is 7 days away — an hour a day is the whole plan.",done:[0,1,2,3,4,6,7,8,9,10,11,13],sample:true},
+  {id:"h2",name:"Apply to one job",mins:15,time:"Morning",freq:"Daily",why:"One application a day beats ten on Sunday.",done:[0,1,2,4,5,7,8,9,11,12],sample:true},
+  {id:"h3",name:"30-minute walk",mins:30,time:"Morning",freq:"Daily",why:"BTM to Silk Board and back clears the head.",done:[0,1,2,3,5,6,7,8,10,11,12,13],sample:true},
+  {id:"h4",name:"Read 10 pages",mins:20,time:"Evening",freq:"Daily",why:"Atomic Habits, one chapter at a time.",done:[1,2,3,4,5,6,8,9,10,11,12,13],sample:true},
+  {id:"h5",name:"Tea without sugar",mins:5,time:"Morning",freq:"Daily",why:"You already like it this way — keep the run going.",done:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],sample:true},
+  {id:"h6",name:"Lights out by 11:30",mins:0,time:"Night",freq:"Daily",why:"Tomorrow starts tonight.",done:[0,2,3,5,6,8,9,11,12],sample:true}
+];
+var LIBRARY=[
+  {group:"Mind",items:[
+    {name:"Write 3 lines in a journal",mins:5,why:"Three honest lines beat a blank page."},
+    {name:"Read 10 pages",mins:20,why:"A chapter a day finishes a book a month."},
+    {name:"Learn 5 new words",mins:10,why:"Small words, steady English."}]},
+  {group:"Body",items:[
+    {name:"Drink 2 litres of water",mins:0,why:"Keep a bottle where you sit."},
+    {name:"20 push-ups",mins:5,why:"Short, sharp, done before breakfast."},
+    {name:"Stretch for 10 minutes",mins:10,why:"Your back will thank you by Friday."}]},
