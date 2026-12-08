@@ -697,3 +697,61 @@ function renderLibrary(){
     rail.className="rail";
     g.items.forEach(function(item){
       var exists=state.habits.some(function(h){return h.name===item.name;});
+      var b=document.createElement("button");
+      b.type="button"; b.className="lib-card"+(exists?" added":"");
+      b.setAttribute("data-lib",item.name);
+      b.innerHTML='<h4>'+esc(item.name)+'</h4><p>'+esc(item.why)+'</p><span class="add">'+(exists?"Already in your list":"Tap to add")+'</span>';
+      b.addEventListener("click",function(){ addFromLibrary(item); });
+      rail.appendChild(b);
+    });
+    wrap.innerHTML='<h3><span class="gdot"></span>'+esc(g.group)+'</h3>';
+    wrap.appendChild(rail);
+    lib.appendChild(wrap);
+  });
+}
+function drawWeek(){
+  var wc=weekCounts();
+  var counts=wc.map(function(d){return d.done;});
+  var avg= state.habits.length ? Math.round(counts.reduce(function(a,b){return a+b;},0)/(counts.length*state.habits.length)*100) : 0;
+  window.HabitKit.week={counts:counts,avg:avg};
+  $("weekAvg").textContent=avg;
+  $("weekLabels").textContent=wc.map(function(d){ return fmtShort(dayAgo(d.ago))+" — "+d.done+" of "+d.total; }).join("  ·  ");
+  var canvas=$("weekChart");
+  var ctx=null;
+  try{ ctx=canvas.getContext ? canvas.getContext("2d") : null; }catch(e){ ctx=null; }
+  if(ctx){
+    var W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    var bw=52,gap=(W-bw*7)/8;
+    wc.forEach(function(d,i){
+      var x=gap+i*(bw+gap);
+      var h=Math.max(6,d.pct/100*(H-42));
+      var y=H-26-h;
+      var grad=ctx.createLinearGradient(0,y,0,H-26);
+      grad.addColorStop(0,"#c98f3f"); grad.addColorStop(1,"#a06a24");
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      if(ctx.roundRect){ ctx.roundRect(x,y,bw,h,[7,7,0,0]); ctx.fill(); }
+      else { ctx.fillRect(x,y,bw,h); }
+      ctx.fillStyle="#2a1c10"; ctx.font="bold 15px Inter, sans-serif"; ctx.textAlign="center";
+      ctx.fillText(d.done+" / "+d.total,x+bw/2,y-8);
+      ctx.fillStyle="#8a7358"; ctx.font="12px Inter, sans-serif";
+      ctx.fillText(fmtShort(dayAgo(d.ago)),x+bw/2,H-8);
+    });
+  }
+  var best=wc[0],worst=wc[0];
+  wc.forEach(function(d){ if(d.done>best.done){best=d;} if(d.done<worst.done){worst=d;} });
+  var lines=$("reviewLines");
+  var bestTxt= best.done===state.habits.length ? "all "+best.total+" done" : best.done+" of "+best.total+" done";
+  var worstTxt= worst.done===state.habits.length ? "all "+worst.total+" done" : worst.done+" of "+worst.total+" done";
+  var check='<svg viewBox="0 0 24 24" fill="none" stroke="#b07d3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>';
+  lines.innerHTML=
+    '<li>'+check+'<span><b>Best day: '+fmtShort(dayAgo(best.ago))+'</b> — '+bestTxt+'.</span></li>'+
+    '<li>'+check+'<span><b>Weakest: '+fmtShort(dayAgo(worst.ago))+'</b> — '+worstTxt+'.</span></li>'+
+    '<li>'+check+'<span>Week average <b>'+avg+'%</b> across '+state.habits.length+' habits. '+(avg>=80?"That is a strong week — keep the run going.":avg>=50?"Solid middle ground. One extra tick a day lifts the whole week.":"A slow week. Pick the easiest habit and start there.")+'</span></li>';
+}
+function renderGuides(){
+  var g=$("guides"); g.innerHTML="";
+  GUIDES.forEach(function(gd,i){
+    var card=document.createElement("div");
+    card.className="guide";
