@@ -517,3 +517,44 @@ var LIBRARY=[
     {name:"Drink 2 litres of water",mins:0,why:"Keep a bottle where you sit."},
     {name:"20 push-ups",mins:5,why:"Short, sharp, done before breakfast."},
     {name:"Stretch for 10 minutes",mins:10,why:"Your back will thank you by Friday."}]},
+  {group:"Work",items:[
+    {name:"Apply to one job",mins:15,why:"One a day beats ten on Sunday."},
+    {name:"Revise KTU — 60 min",mins:60,why:"An hour a day is the whole plan."},
+    {name:"Plan tomorrow tonight",mins:5,why:"Three lines before bed, no morning fog."}]},
+  {group:"Calm",items:[
+    {name:"Tea without sugar",mins:5,why:"You already like it this way."},
+    {name:"10 slow breaths",mins:2,why:"Two minutes that reset the whole hour."},
+    {name:"Phone away at dinner",mins:0,why:"One meal a day, fully present."}]}
+];
+var GUIDES=[
+  {t:"The 2-minute rule",b:"If a habit takes less than two minutes, do it now. If it takes longer, <b>start with just two minutes</b> — read one page, do two push-ups, write one line. Starting is the hard part; finishing usually follows."},
+  {t:"Habit stacking",b:"Attach a new habit to one you already do. <b>After I make tea, I will read 10 pages.</b> The old habit becomes the reminder, so you never need willpower or an alarm."},
+  {t:"Never miss twice",b:"You will miss a day — everyone does. The rule is simple: <b>never miss two days in a row.</b> One miss is an accident; two misses is the start of a new, worse habit."},
+  {t:"Temptation bundling",b:"Pair a habit you avoid with something you enjoy. <b>Only listen to your favourite playlist while walking.</b> The fun thing pulls you into the useful thing."},
+  {t:"Design your environment",b:"Willpower is unreliable; your surroundings are not. <b>Put the book on your pillow, the shoes by the door, the sugar jar out of reach.</b> Make the good choice the easy choice."},
+  {t:"Track, don't judge",b:"A missed day is data, not a verdict. <b>Look at the wall, notice the pattern, adjust one small thing.</b> The tracker is a mirror, not a judge — and mirrors do not shout."}
+];
+var COACH=[
+  {t:"Pick one tiny habit",x:"Start with something so small you cannot say no — two minutes of reading, one glass of water, one job application. Six sample habits are already loaded below so you can see how it works."},
+  {t:"Tick it off every day",x:"Tap the round button next to a habit when you do it. Your streak counts back from today, and the ring at the top fills up as the day fills up."},
+  {t:"Watch the wall fill in",x:"Every day you tick becomes a bronze square on the habit wall. After 66 days of one habit, it stops feeling like effort — that is the whole point of the challenge below."}
+];
+
+/* ================= state ================= */
+var LS_KEY="habitkit_state_v1";
+var state=null;
+function seedState(){
+  var habits=SEED.map(function(s){
+    return {id:s.id,name:s.name,mins:s.mins,time:s.time,freq:s.freq,why:s.why,
+      done:s.done.map(function(n){return isoAgo(n);}),sample:true};
+  });
+  return {habits:habits,challenge:{name:"Tea without sugar",start:"2026-11-25",length:66},created:isoOf(new Date())};
+}
+function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){ /* storage unavailable */ } }
+function load(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(raw){ var p=JSON.parse(raw); if(p && p.habits){ return p; } }
+  }catch(e){ /* corrupted or unavailable storage */ }
+  return null;
+}
