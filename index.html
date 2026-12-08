@@ -190,3 +190,38 @@ section{margin-top:44px}
 
 /* ---------- guides ---------- */
 .guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.guide{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.guide>button{width:100%;background:none;border:none;text-align:left;padding:17px 18px;display:flex;gap:12px;align-items:center}
+.guide>button h3{font-size:17.5px;font-weight:700;flex:1}
+.guide .g-ico{flex:none;width:38px;height:38px;border-radius:11px;background:#f6e8c8;display:flex;align-items:center;justify-content:center}
+.guide .g-ico svg{width:20px;height:20px}
+.guide .chev{flex:none;transition:transform .25s;color:var(--ink-faint)}
+.guide.open .chev{transform:rotate(180deg)}
+.guide .g-body{display:none;padding:0 18px 17px 68px;font-size:14.5px;color:var(--ink-soft)}
+.guide.open .g-body{display:block;animation:fadeUp .3s both}
+.guide .g-body b{color:var(--bronze-deep)}
+
+/* ---------- form / actions ---------- */
+.form-card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fffdf6;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--amber);border-color:var(--bronze)}
+.form-err{color:#9a3d1e;font-size:14px;font-weight:600;min-height:20px;margin:2px 0 8px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#summaryText{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;background:#fffdf6;color:var(--ink);margin-top:12px;resize:vertical}
+.danger-zone{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.danger-zone p{font-size:13.5px;color:var(--ink-faint);flex:1;min-width:200px}
+.btn-danger{background:#fff;border:1.5px solid #d98a6a;color:#9a3d1e}
+.btn-danger.armed{background:#9a3d1e;color:#fff;border-color:#9a3d1e}
+.empty-note{background:#f7ecd4;border:1px dashed #d9bd8a;border-radius:14px;padding:18px;text-align:center;color:var(--ink-soft);font-size:15px}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 46px;text-align:center;color:var(--ink-faint);font-size:13.5px}
+footer .serif{font-size:17px;color:var(--ink-soft)}
+
+/* ---------- coach ---------- */
+#coach{position:fixed;inset:0;z-index:150;background:rgba(42,28,16,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:18px}
+#coach.hidden{display:none}
+.coach-card{background:var(--paper2);border-radius:22px;max-width:520px;width:100%;padding:26px;box-shadow:var(--shadow-lg);animation:coachIn .45s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes coachIn{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.coach-card .step{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-deep)}
+.coach-card h3{font-size:25px;font-weight:800;margin:6px 0 8px}
