@@ -287,3 +287,55 @@ footer .serif{font-size:17px;color:var(--ink-soft)}
 <div class="hero">
   <div class="hero-photo">
     <img src="habitkit-hero.webp" alt="A calm morning desk with a journal, a cup of tea and soft golden light" onerror="this.style.display='none'">
+    <div class="hero-copy">
+      <h2>Small habits,<br>big December.</h2>
+      <p>Tick one box a day. The streak does the rest.</p>
+    </div>
+  </div>
+  <div class="today-card">
+    <div class="ring-wrap">
+      <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#efe3cd" stroke-width="11"/>
+        <circle id="ringFill" cx="55" cy="55" r="46" fill="none" stroke="#c98f3f" stroke-width="11" stroke-linecap="round" transform="rotate(-90 55 55)" stroke-dasharray="289" stroke-dashoffset="289"/>
+      </svg>
+      <div class="pct"><span id="ringPct">83</span><small>%</small></div>
+    </div>
+    <div class="today-copy">
+      <p class="kicker">Today &middot; <span id="todayDateLine"></span></p>
+      <h3 id="todayCount">5 of 6 done</h3>
+      <p>Tap a circle on any habit below to tick it off for today. Unticking works too — no judgement, just the truth.</p>
+      <p class="means" id="meansLine">What this means: one more tick and today is a clean sweep.</p>
+    </div>
+    <div class="today-actions">
+      <button class="btn btn-bronze" id="scrollToday" type="button">Tick today's habits</button>
+      <button class="btn btn-ghost" id="scrollWall" type="button">See the habit wall</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ============ 1. TODAY ============ -->
+  <section id="sec-today" aria-label="Today's habits">
+    <div class="sec-head"><span class="num">01</span><h2>Today's habits</h2></div>
+    <p class="sec-sub">Six small things, picked for this week. Tick them as you go — the ring, the streaks and the week chart all update live.</p>
+    <div class="helper"><b>How it works:</b> tap the round button on the left of a habit. A filled bronze circle means done for today.</div>
+    <ul id="todayList"></ul>
+    <div id="todayEmpty" class="empty-note" style="display:none">No habits yet. Add one below, or bring back the samples.</div>
+  </section>
+
+  <!-- ============ 2. HABIT WALL ============ -->
+  <section id="sec-wall" aria-label="Habit wall">
+    <div class="sec-head"><span class="num">02</span><h2>The habit wall</h2></div>
+    <p class="sec-sub">Every habit, 28 days at a glance. Tap any square to mark a day done or not done — only past days and today can change.</p>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <!-- ============ 3. CHALLENGE ============ -->
+  <section aria-label="66-day challenge">
+    <div class="challenge" id="challengeBand">
+      <div class="sec-head" style="margin-bottom:0"><span class="num" style="background:rgba(250,243,231,.16);border-color:rgba(250,243,231,.25);color:#f0cd7a">03</span><h2 style="color:#faf3e7">The 66-day challenge</h2></div>
+      <p class="ch-sub" id="challengeSub">Research says a habit takes about 66 days to stick. One habit, every day, no breaks — that is the whole game.</p>
+      <div class="ch-row">
+        <div class="ch-day"><span id="chDay">14</span> <small>of <span id="chTotal">66</span> days</small></div>
+        <div style="flex:1;min-width:200px">
+          <p style="font-weight:700" id="chName">Tea without sugar</p>
