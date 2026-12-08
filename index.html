@@ -755,3 +755,67 @@ function renderGuides(){
   GUIDES.forEach(function(gd,i){
     var card=document.createElement("div");
     card.className="guide";
+    card.innerHTML='<button type="button" aria-expanded="false"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8a5f27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5 A9 9 0 1 1 19.5 9 L12 12 L4 19.5 Z"/><path d="M12 7.5 L12 12 L15 13.5"/></svg></span><h3>'+esc(gd.t)+'</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="g-body">'+gd.b+'</div>';
+    card.querySelector("button").addEventListener("click",function(){
+      var open=card.classList.toggle("open");
+      this.setAttribute("aria-expanded",open?"true":"false");
+    });
+    g.appendChild(card);
+  });
+}
+function renderAll(){
+  renderHeader(); renderToday(); renderWall(); renderChallenge(); renderLibrary(); drawWeek();
+}
+
+/* ================= actions ================= */
+function toggleToday(id){
+  var h=state.habits.filter(function(x){return x.id===id;})[0];
+  if(!h){ return; }
+  var iso=isoAgo(0), i=h.done.indexOf(iso);
+  if(i>-1){ h.done.splice(i,1); } else { h.done.push(iso); }
+  save(); renderAll();
+}
+function toggleDay(id,iso){
+  var h=state.habits.filter(function(x){return x.id===id;})[0];
+  if(!h){ return; }
+  var i=h.done.indexOf(iso);
+  if(i>-1){ h.done.splice(i,1); } else { h.done.push(iso); }
+  save(); renderAll();
+}
+function addFromLibrary(item){
+  if(state.habits.some(function(h){return h.name===item.name;})){ return; }
+  state.habits.push({id:"u"+Date.now(),name:item.name,mins:item.mins||0,time:"Morning",freq:"Daily",why:item.why,done:[],sample:false});
+  save(); renderAll();
+}
+function buildSummary(){
+  var t=todayStats();
+  var wc=weekCounts();
+  var best=wc[0]; wc.forEach(function(d){ if(d.done>best.done){best=d;} });
+  var bestHabit=null,bestStreak=0;
+  state.habits.forEach(function(h){ var s=streakOf(h); if(s>bestStreak){bestStreak=s;bestHabit=h;} });
+  var lines=[
+    "HabitKit — "+fmtDate(new Date()),
+    "Today: "+t.done+" of "+t.total+" habits done ("+t.pct+"%)",
+    "Best day this week: "+fmtShort(dayAgo(best.ago))+" ("+best.done+" of "+best.total+" done)",
+    "Week average: "+window.HabitKit.week.avg+"%",
+    bestHabit ? "Longest streak: "+bestHabit.name+" — "+bestStreak+" days" : "No streak yet — start one today",
+    "Challenge: "+state.challenge.name+" — day "+challengeDay()+" of "+state.challenge.length
+  ];
+  return lines.join("\n");
+}
+function copySummary(){
+  var txt=buildSummary();
+  window.HabitKit.lastSummary=txt;
+  $("summaryText").value=txt;
+  try{
+    if("clipboard" in navigator && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).catch(function(){ /* clipboard blocked, text is in the box below */ });
+    }
+  }catch(e){ /* clipboard unavailable */ }
+  $("copyBtn").textContent="Copied — paste it anywhere";
+  setTimeout(function(){ $("copyBtn").textContent="Copy my week summary"; },2500);
+}
+function removeSamples(){
+  var before=state.habits.length;
+  var kept=state.habits.filter(function(h){return !h.sample;});
+  state.habits.length=0;
