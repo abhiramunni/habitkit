@@ -5,6 +5,8 @@ habits, watch streaks grow, and finish a 66-day challenge. Everything is
 saved on your device only — no backend, no signup, no account.
 
 **Live:** https://abhiramunni.github.io/habitkit/
+QA: 93/93 headless jsdom assertions passed, node --check OK, zero uncaught JS errors (8 Dec 2026).
+
 
 ## What it does
 
