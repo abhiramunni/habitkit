@@ -1,0 +1,16 @@
+HabitKit — repo file manifest (bytes)
+Generated 2026-12-08
+
+index.html               57787 bytes
+README.md                4831 bytes
+qa-test.js               12145 bytes
+split-publish.py         933 bytes
+favicon.svg              259 bytes
+404.html                 973 bytes
+robots.txt               84 bytes
+.nojekyll                0 bytes
+LICENSE                  1069 bytes
+habitkit-hero.webp       413024 bytes
+habitkit-flatlay.webp    459000 bytes
+
+pubchunks/: 19 parts, 57787 bytes total (rejoin byte-identical to index.html)
