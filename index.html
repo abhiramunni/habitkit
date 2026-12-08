@@ -225,3 +225,65 @@ footer .serif{font-size:17px;color:var(--ink-soft)}
 @keyframes coachIn{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
 .coach-card .step{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-deep)}
 .coach-card h3{font-size:25px;font-weight:800;margin:6px 0 8px}
+.coach-card p{color:var(--ink-soft);font-size:15.5px}
+.coach-card .c-dots{display:flex;gap:7px;margin:16px 0}
+.coach-card .c-dots i{width:26px;height:6px;border-radius:99px;background:#e7d7b8}
+.coach-card .c-dots i.on{background:var(--bronze)}
+.coach-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+@media (max-width:760px){
+  .review-split,.timer-wrap{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .today-card{margin:-40px 12px 0;padding:18px}
+  .hero-copy{left:18px;right:18px;bottom:18px}
+  .timer-display{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#d9a441" stroke-width="3"/><circle cx="50" cy="50" r="36" fill="#d9a441" opacity=".18"/><path d="M32 51 L45 64 L70 38" fill="none" stroke="#f0cd7a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 id="introTitle" aria-label="HabitKit"></h1>
+  <p class="tag">Small habits, big December.</p>
+  <div class="bar"><i id="introBar"></i></div>
+  <p class="skip">Tap anywhere to skip</p>
+</div>
+
+<!-- ============ COACH ============ -->
+<div id="coach" class="hidden" role="dialog" aria-label="Getting started">
+  <div class="coach-card">
+    <p class="step" id="coachStep">Step 1 of 3</p>
+    <h3 id="coachTitle">Pick one tiny habit</h3>
+    <p id="coachText">Start with something so small you cannot say no — two minutes of reading, one glass of water, one job application. Six sample habits are already loaded below so you can see how it works.</p>
+    <div class="c-dots"><i class="on"></i><i></i><i></i></div>
+    <div class="coach-btns">
+      <button class="btn btn-ghost" id="coachSkip" type="button">Skip</button>
+      <button class="btn btn-bronze" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="top-in">
+    <div class="wordmark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="22" fill="#2a1c10"/><path d="M32 51 L45 64 L70 38" fill="none" stroke="#d9a441" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HabitKit
+    </div>
+    <span class="top-date" id="topDate"></span>
+    <span class="top-spacer"></span>
+    <span class="badge" id="bestBadge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8a5f27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 L14.6 8.6 L21 9.2 L16.5 13.4 L17.8 19.8 L12 16.7 L6.2 19.8 L7.5 13.4 L3 9.2 L9.4 8.6 Z"/></svg>
+      Best streak <b id="bestStreakNum">14</b> days
+    </span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="hero-photo">
+    <img src="habitkit-hero.webp" alt="A calm morning desk with a journal, a cup of tea and soft golden light" onerror="this.style.display='none'">
