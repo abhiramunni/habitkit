@@ -339,3 +339,63 @@ footer .serif{font-size:17px;color:var(--ink-soft)}
         <div class="ch-day"><span id="chDay">14</span> <small>of <span id="chTotal">66</span> days</small></div>
         <div style="flex:1;min-width:200px">
           <p style="font-weight:700" id="chName">Tea without sugar</p>
+          <p style="color:#e8cfa0;font-size:14px" id="chDates">Started 25 Nov 2026 &middot; finishes 30 Jan 2027</p>
+        </div>
+        <div class="badge" style="background:rgba(250,243,231,.14);border-color:rgba(250,243,231,.3);color:#f0cd7a"><span id="chPct">21%</span> there</div>
+      </div>
+      <div class="ch-track" id="chTrack">
+        <div class="ch-fill" id="chFill"></div>
+        <div class="ch-mark" style="left:31.8%"><span>Day 21</span></div>
+        <div class="ch-mark" style="left:63.6%"><span>Day 42</span></div>
+        <div class="ch-mark" style="left:100%"><span>Day 66</span></div>
+      </div>
+      <div class="ch-picker">
+        <select id="chPick" aria-label="Choose a habit for a new challenge"></select>
+        <button class="btn btn-bronze" id="chStart" type="button">Start my own 66-day challenge</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. LIBRARY ============ -->
+  <section aria-label="Habit library">
+    <div class="sec-head"><span class="num">04</span><h2>Habit library</h2></div>
+    <p class="sec-sub">Twelve ready-made starters. One tap adds it to your list — it becomes your habit, not a sample.</p>
+    <div id="library"></div>
+  </section>
+
+  <!-- ============ 5. WEEKLY REVIEW ============ -->
+  <section aria-label="Weekly review">
+    <div class="sec-head"><span class="num">05</span><h2>Weekly review</h2></div>
+    <p class="sec-sub">The last seven days, written out in plain words. No chartspeak — just what happened.</p>
+    <div class="review-split">
+      <div class="panel">
+        <h3>Last 7 days</h3>
+        <p class="p-sub">How many of your habits got done each day, as a share of the habits you had.</p>
+        <canvas id="weekChart" width="640" height="190" aria-label="Bar chart of the last seven days"></canvas>
+        <p style="font-size:13px;color:var(--ink-faint);margin-top:8px" id="weekLabels"></p>
+      </div>
+      <div class="panel">
+        <h3>This week, in words</h3>
+        <p class="p-sub">Written automatically from your ticks.</p>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
+          <span class="avg-big"><span id="weekAvg">83</span><small>% average</small></span>
+        </div>
+        <ul class="review-lines" id="reviewLines"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. TIMER + FLAT-LAY ============ -->
+  <section aria-label="Focus timer">
+    <div class="sec-head"><span class="num">06</span><h2>Two minutes to start</h2></div>
+    <p class="sec-sub">Stuck on the first step? Run the timer. It never ticks a habit for you — it just gets you moving.</p>
+    <div class="timer-wrap">
+      <div class="timer-card">
+        <h3>Focus timer</h3>
+        <div class="timer-modes">
+          <button class="mode-btn active" id="mode2" type="button">2-minute starter</button>
+          <button class="mode-btn" id="mode25" type="button">25-minute focus</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">02:00</div>
+        <p class="timer-msg" id="timerMsg">Ready when you are.</p>
+        <div class="timer-btns">
