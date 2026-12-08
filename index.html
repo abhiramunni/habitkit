@@ -114,3 +114,40 @@ section{margin-top:44px}
 .dots span{font-size:12px;color:var(--ink-faint);margin-left:6px;font-weight:600}
 .habit-side{flex:none;text-align:right}
 .habit-side .mins{font-size:13px;font-weight:700;color:var(--ink-soft);background:#f3ead6;border-radius:9px;padding:5px 9px;display:inline-block}
+.habit-side .streak-big{font-family:'Fraunces',serif;font-size:24px;font-weight:800;color:var(--bronze-deep);margin-top:6px}
+.habit-side .streak-big small{font-size:12px;font-family:'Inter',sans-serif;font-weight:600;color:var(--ink-faint)}
+
+/* ---------- habit wall ---------- */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.wall-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.wall-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.wall-card h3{font-size:18px;font-weight:700}
+.wall-card .wc-meta{display:flex;gap:14px;margin:8px 0 12px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+.wall-card .wc-meta b{color:var(--bronze-deep);font-size:15px}
+.minigrid{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.minigrid button{aspect-ratio:1;border-radius:5px;border:1px solid #e2d2b2;background:#f6ecd4;padding:0;transition:transform .12s}
+.minigrid button:hover{transform:scale(1.2)}
+.minigrid button.on{background:linear-gradient(135deg,#c98f3f,#a06a24);border-color:#a06a24}
+.minigrid button.today{outline:2px solid var(--terra);outline-offset:1px}
+.wall-card .wc-foot{margin-top:12px;font-size:13px;color:var(--ink-faint)}
+.wall-card .wc-foot b{color:var(--ink-soft)}
+
+/* ---------- challenge band ---------- */
+.challenge{background:linear-gradient(120deg,#2a1c10,#4a3018 60%,#7a5514);color:#faf3e7;border-radius:26px;padding:28px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.challenge::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.35),transparent 70%)}
+.challenge h2{font-size:28px;font-weight:800}
+.challenge .ch-sub{color:#e8cfa0;margin:6px 0 18px;max-width:560px}
+.ch-track{position:relative;height:16px;background:rgba(250,243,231,.18);border-radius:99px;margin:26px 0 8px}
+.ch-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),#f0cd7a);transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.ch-mark{position:absolute;top:-7px;width:2px;height:30px;background:rgba(250,243,231,.55)}
+.ch-mark span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:#e8cfa0;white-space:nowrap}
+.ch-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative}
+.ch-day{font-family:'Fraunces',serif;font-size:40px;font-weight:800;line-height:1}
+.ch-day small{font-size:16px;font-family:'Inter',sans-serif;font-weight:600;color:#e8cfa0}
+.ch-picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative}
+.ch-picker select{background:#fffaf0;border:1px solid #ddc084;color:var(--ink);border-radius:11px;padding:10px 12px;font-size:15px;font-weight:600;font-family:inherit}
+
+/* ---------- library rail ---------- */
+.lib-group{margin-bottom:20px}
+.lib-group h3{font-size:17px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lib-group h3 .gdot{width:10px;height:10px;border-radius:50%;background:var(--terra);display:inline-block}
